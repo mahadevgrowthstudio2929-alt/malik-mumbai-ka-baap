@@ -1,0 +1,542 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#080706">
+<meta name="description" content="Explore cricket match analysis, match insights and reports with MALIK MUMBAI KA BAAP.">
+
+<title>MALIK MUMBAI KA BAAP | Cricket Analysis</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,body {
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#080706;
+    font-family:'Inter',sans-serif;
+    color:white;
+}
+
+body {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:12px;
+    position:relative;
+    isolation:isolate;
+}
+
+body:before {
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(ellipse at 50% 15%,rgba(218,164,54,.18),transparent 48%),
+    radial-gradient(ellipse at 0% 100%,rgba(157,105,23,.12),transparent 45%),
+    linear-gradient(145deg,#100e09,#050505 65%);
+    z-index:-2;
+}
+
+body:after {
+    content:"";
+    position:fixed;
+    inset:0;
+    opacity:.12;
+    background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:32px 32px;
+    z-index:-1;
+}
+
+.page {
+    width:100%;
+    max-width:390px;
+}
+
+.card {
+    width:100%;
+    position:relative;
+    overflow:hidden;
+    padding:20px 19px 14px;
+    border-radius:25px;
+    border:1px solid rgba(220,173,75,.42);
+    background:linear-gradient(155deg,#1b1710 0%,#0d0c0a 48%,#171108 100%);
+    box-shadow:
+    0 0 35px rgba(204,151,48,.10),
+    0 20px 65px rgba(0,0,0,.65),
+    inset 0 1px rgba(255,255,255,.08);
+    animation:appear .8s ease both;
+}
+
+.card:before {
+    content:"";
+    position:absolute;
+    width:230px;
+    height:230px;
+    border-radius:50%;
+    top:-145px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#d6a23d;
+    filter:blur(95px);
+    opacity:.23;
+    pointer-events:none;
+}
+
+.card:after {
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:25px;
+    padding:1px;
+    background:linear-gradient(130deg,rgba(255,218,133,.5),transparent 35%,transparent 65%,rgba(198,143,37,.4));
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+    pointer-events:none;
+}
+
+@keyframes appear {
+    from {opacity:0;transform:translateY(18px) scale(.97)}
+    to {opacity:1;transform:translateY(0) scale(1)}
+}
+
+.topline {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:relative;
+    z-index:2;
+}
+
+.brand-tag {
+    font-family:'Orbitron',sans-serif;
+    color:#e9c16e;
+    font-size:8px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+.status {
+    display:flex;
+    align-items:center;
+    gap:6px;
+    border:1px solid rgba(83,207,126,.25);
+    background:rgba(50,180,99,.08);
+    padding:6px 9px;
+    border-radius:20px;
+    font-size:8px;
+    font-weight:800;
+    color:#8fe4a7;
+    letter-spacing:1px;
+}
+
+.dot {
+    height:6px;
+    width:6px;
+    border-radius:50%;
+    background:#55e88c;
+    box-shadow:0 0 9px #55e88c;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% {opacity:.35;box-shadow:0 0 2px #55e88c}
+}
+
+.logo-wrap {
+    position:relative;
+    z-index:2;
+    width:94px;
+    height:94px;
+    margin:16px auto 10px;
+    border-radius:50%;
+    padding:4px;
+    background:linear-gradient(135deg,#fff0b7,#c18b28,#f7d98e,#765019);
+    box-shadow:0 0 28px rgba(222,173,70,.27);
+}
+
+.logo-wrap img {
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    background:#100d08;
+    border:3px solid #100d08;
+}
+
+.eyebrow {
+    text-align:center;
+    font-size:9px;
+    font-weight:800;
+    color:#d9b76d;
+    letter-spacing:3px;
+    margin-bottom:7px;
+    position:relative;
+    z-index:2;
+}
+
+h1 {
+    font-family:'Orbitron',sans-serif;
+    text-align:center;
+    font-size:25px;
+    line-height:1.28;
+    font-weight:900;
+    letter-spacing:-1px;
+    background:linear-gradient(180deg,#fff5d3 5%,#f0cb78 43%,#b77d23 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    position:relative;
+    z-index:2;
+    text-shadow:0 5px 25px rgba(214,160,54,.12);
+}
+
+.subtitle {
+    text-align:center;
+    color:#bcb3a2;
+    font-size:10px;
+    line-height:1.5;
+    margin-top:8px;
+    position:relative;
+    z-index:2;
+}
+
+.divider {
+    width:75%;
+    height:1px;
+    margin:17px auto;
+    background:linear-gradient(90deg,transparent,#c89a43,transparent);
+}
+
+.section-label {
+    text-align:center;
+    font-family:'Orbitron',sans-serif;
+    font-size:9px;
+    font-weight:800;
+    color:#e9c16e;
+    letter-spacing:2px;
+    margin-bottom:11px;
+}
+
+.features {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+    position:relative;
+    z-index:2;
+}
+
+.feature {
+    min-height:57px;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:10px 9px;
+    border:1px solid rgba(207,161,72,.19);
+    background:linear-gradient(135deg,rgba(217,173,90,.09),rgba(255,255,255,.015));
+    border-radius:12px;
+    transition:.3s;
+}
+
+.feature-icon {
+    font-size:18px;
+    filter:drop-shadow(0 0 5px rgba(230,179,74,.3));
+}
+
+.feature-text strong {
+    display:block;
+    font-size:9px;
+    color:#f4d58f;
+    font-weight:800;
+    line-height:1.4;
+}
+
+.feature-text span {
+    display:block;
+    font-size:8px;
+    color:#aaa397;
+    margin-top:3px;
+}
+
+.cta-area {
+    position:relative;
+    z-index:2;
+    margin-top:17px;
+}
+
+.join-btn {
+    width:100%;
+    height:53px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(110deg,#f6d78c,#c48c2b,#f4d17d);
+    color:#170f05;
+    font-family:'Orbitron',sans-serif;
+    font-weight:900;
+    font-size:13px;
+    letter-spacing:1.1px;
+    cursor:pointer;
+    box-shadow:0 5px 24px rgba(209,159,58,.24);
+    position:relative;
+    overflow:hidden;
+    transition:transform .15s,opacity .15s;
+}
+
+.join-btn:before {
+    content:"";
+    position:absolute;
+    width:60px;
+    height:150%;
+    background:rgba(255,255,255,.38);
+    transform:rotate(25deg);
+    top:-20%;
+    left:-100px;
+    animation:shine 3s infinite;
+}
+
+@keyframes shine {
+    0%,40% {left:-100px}
+    75%,100% {left:120%}
+}
+
+.join-btn:active {
+    transform:scale(.97);
+}
+
+.join-btn:disabled {
+    opacity:.65;
+    cursor:wait;
+}
+
+.cta-sub {
+    text-align:center;
+    color:#a59b88;
+    font-size:8px;
+    margin-top:9px;
+    letter-spacing:.5px;
+}
+
+.disclaimer {
+    text-align:center;
+    font-size:8px;
+    color:#8d8577;
+    line-height:1.5;
+    margin-top:13px;
+    position:relative;
+    z-index:2;
+}
+
+.footer {
+    text-align:center;
+    font-size:8px;
+    color:#837b6c;
+    margin-top:13px;
+    letter-spacing:.3px;
+    position:relative;
+    z-index:2;
+}
+
+.footer strong {
+    color:#d9b46b;
+    font-weight:800;
+}
+
+@media (min-width:600px) {
+    body:after {
+        content:"Please open this page on your mobile device.";
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        font-family:Inter,sans-serif;
+        font-size:15px;
+        font-weight:700;
+        color:#e9c16e;
+        background:#080706;
+        opacity:1;
+        z-index:20;
+        inset:0;
+    }
+    .page {display:none}
+}
+
+@media(max-height:690px) and (max-width:599px) {
+    .card {padding:14px 16px 11px}
+    .logo-wrap {width:75px;height:75px;margin:10px auto 7px}
+    h1 {font-size:22px}
+    .divider {margin:12px auto}
+    .feature {min-height:49px;padding:7px}
+    .features {gap:7px}
+    .cta-area {margin-top:12px}
+    .join-btn {height:48px}
+    .disclaimer {margin-top:9px}
+    .footer {margin-top:9px}
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+<div class="card">
+
+    <div class="topline">
+        <div class="brand-tag">MMKB • OFFICIAL</div>
+        <div class="status">
+            <span class="dot"></span>
+            CRICKET INSIGHTS
+        </div>
+    </div>
+
+    <div class="logo-wrap">
+        <img src="logo.png" alt="Malik Mumbai Ka Baap Logo">
+    </div>
+
+    <div class="eyebrow">THE ROYAL CRICKET DESK</div>
+
+    <h1>MALIK<br>MUMBAI KA BAAP</h1>
+
+    <p class="subtitle">
+        A different mindset. A sharper perspective.<br>
+        Cricket analysis and match insights.
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="section-label">INSIDE THE COMMUNITY</div>
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="feature-icon">👑</div>
+            <div class="feature-text">
+                <strong>MATCH INSIGHTS</strong>
+                <span>Detailed breakdowns</span>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🏏</div>
+            <div class="feature-text">
+                <strong>TOSS ANALYSIS</strong>
+                <span>Pre-match observations</span>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📊</div>
+            <div class="feature-text">
+                <strong>SESSION REPORTS</strong>
+                <span>Game situation analysis</span>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">⚡</div>
+            <div class="feature-text">
+                <strong>CRICKET UPDATES</strong>
+                <span>Match-related insights</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="cta-area">
+        <button class="join-btn" id="joinBtn" type="button">
+            <span id="btnText">JOIN OFFICIAL TELEGRAM →</span>
+        </button>
+
+        <p class="cta-sub">CONNECT WITH THE CRICKET COMMUNITY</p>
+    </div>
+
+    <p class="disclaimer">
+        For informational and educational purposes only.
+        Cricket involves uncertainty. No outcomes are guaranteed.
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="footer">
+        Ads managed by <strong>Mahadev Growth Studio</strong>
+        <br>
+        @MGSAds
+    </div>
+
+</div>
+</main>
+
+<script>
+(() => {
+    "use strict";
+
+    const joinBtn = document.getElementById("joinBtn");
+    const btnText = document.getElementById("btnText");
+
+    const TELEGRAM_URL =
+        "https://t.me/+MU0DaOcjsadlMzc1";
+
+    let lastClick = 0;
+    let redirecting = false;
+
+    joinBtn.addEventListener("click", function(event) {
+
+        // Only accept genuine browser-generated user clicks
+        if (!event.isTrusted) return;
+
+        // Ignore clicks when the page is not visible
+        if (document.visibilityState !== "visible") return;
+
+        // Prevent rapid repeat clicks
+        const now = Date.now();
+
+        if (redirecting || now - lastClick < 1500) return;
+
+        lastClick = now;
+        redirecting = true;
+
+        joinBtn.disabled = true;
+        btnText.textContent = "OPENING TELEGRAM...";
+
+        // Open directly from the user gesture
+        // No automatic redirects or hidden click triggers
+        const newTab = window.open(
+            TELEGRAM_URL,
+            "_blank",
+            "noopener,noreferrer"
+        );
+
+        if (!newTab) {
+            redirecting = false;
+            joinBtn.disabled = false;
+            btnText.textContent = "JOIN OFFICIAL TELEGRAM →";
+            return;
+        }
+
+        // Re-enable after a short cooldown
+        setTimeout(() => {
+            redirecting = false;
+            joinBtn.disabled = false;
+            btnText.textContent = "JOIN OFFICIAL TELEGRAM →";
+        }, 1800);
+
+    });
+
+})();
+</script>
+
+</body>
+</html>
