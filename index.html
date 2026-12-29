@@ -356,22 +356,22 @@ h1 {
     font-weight:800;
 }
 
+/* RESPONSIVE DISPLAY FIX */
+
 @media (min-width:600px) {
-    body:after {
-        content:"Please open this page on your mobile device.";
-        display:flex;
-        justify-content:center;
-        align-items:center;
-        font-family:Inter,sans-serif;
-        font-size:15px;
-        font-weight:700;
-        color:#e9c16e;
-        background:#080706;
-        opacity:1;
-        z-index:20;
-        inset:0;
+    body {
+        padding:25px;
     }
-    .page {display:none}
+
+    .page {
+        display:block;
+        width:100%;
+        max-width:390px;
+    }
+
+    .card {
+        width:100%;
+    }
 }
 
 @media(max-height:690px) and (max-width:599px) {
